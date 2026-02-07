@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task App - Isku Xidhan</title>
+    
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .todo-container {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 20px;
+        }
+
+        .input-group { 
+            display: flex; 
+            gap: 10px; 
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #28a745;
+        }
+
+        button#add-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button#add-btn:hover {
+            background-color: #218838;
+        }
+
+        ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 20px; 
+        }
+
+        li {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-container">
+        <h2>My Task App</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Maxaa kuu qorsheysan?">
+            <button id="add-btn" onclick="addTask()">Ku Dar</button>
+        </div>
+        <ul id="taskList">
+            </ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const taskList = document.getElementById("taskList");
+            const taskText = input.value.trim();
+            
+            if (taskText === "") {
+                alert("Fadlan qor wax shaqo ah!");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <button class="delete-btn" onclick="removeTask(this)">Tirtir</button>
+            `;
+
+            taskList.appendChild(li);
+            input.value = ""; // Nadiifi meesha wax laga qoro
+            input.focus();
+        }
+
+        function removeTask(button) {
+            button.parentElement.remove();
+        }
+
+        // In lagu daro shaqada marka Enter la riixo
+        document.getElementById("taskInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+    </script>
+
+</body>
+</html>
